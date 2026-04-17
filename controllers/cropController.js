@@ -199,14 +199,14 @@ const distributeCrop = async (req, res) => {
 // Delete a crop
 const deleteCrop = async (req, res) => {
   try {
-    const { cropId } = req.params;
+    const cropId = req.params.cropId || req.params.id;
     
     const crop = await Crop.findByIdAndDelete(cropId);
     if (!crop) {
       return res.status(404).json({ error: 'Crop not found' });
     }
 
-    res.json({ message: 'Crop deleted successfully' });
+    res.json({ success: true, message: 'Crop deleted' });
   } catch (error) {
     console.error('Error in deleteCrop:', error);
     res.status(500).json({ error: `Error deleting crop: ${error.message}` });

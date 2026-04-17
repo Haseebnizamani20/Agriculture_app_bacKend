@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { protect } = require('../middleware/auth');
-const { getAllCrops, getFarmerCrops, addCrop, updateCrop, completeCrop, distributeCrop } = require('../controllers/cropController');
+const { getAllCrops, getFarmerCrops, addCrop, updateCrop, completeCrop, distributeCrop, deleteCrop } = require('../controllers/cropController');
 
 // Get all crops
 router.get('/', protect, getAllCrops);
@@ -14,6 +14,9 @@ router.post('/', protect, addCrop);
 
 // Update a crop
 router.put('/:cropId', protect, updateCrop);
+
+// Delete a crop
+router.delete('/:id', protect, deleteCrop);
 
 // Complete a crop
 router.post('/:cropId/complete', protect, completeCrop);
