@@ -10,7 +10,10 @@ dotenv.config();
 const app = express();
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: ['http://localhost:3000', 'http://localhost:8081', 'http://192.168.1.19:3000', 'http://192.168.1.19:5000', 'http://192.168.1.19:8080', 'http://192.168.1.19:8081'],
+  credentials: true
+}));
 app.use(express.json());
 
 // Connect to MongoDB
@@ -37,6 +40,8 @@ app.use((err, req, res, next) => {
 
 // Start server
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+const HOST = '0.0.0.0';
+app.listen(PORT, HOST, () => {
+  console.log(`Server is running on http://192.168.1.19:${PORT}`);
+  console.log(`Local access: http://localhost:${PORT}`);
 });
